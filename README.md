@@ -4,6 +4,8 @@ Application **Streamlit** d'analyse du dataset
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 (environ 100 000 commandes passées au Brésil entre 2016 et 2018).
 
+**🔗 App en ligne : https://olist-dashboard-t5uw9stjtpcwgsmmnnr9es.streamlit.app**
+
 Construite à partir du modèle [streamlit_da](https://github.com/Zen1400/streamlit_da).
 
 ## Questions étudiées

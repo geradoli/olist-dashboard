@@ -154,6 +154,13 @@ def fmt(x, decimales=0):
     return f"{x:,.{decimales}f}".replace(",", " ")
 
 
+
+def a_retenir(*points):
+    """Encadré de conclusions. Chiffres calculés sur toutes les commandes livrées (sans filtre)."""
+    st.info("**💡 À retenir** — *sur l'ensemble des commandes livrées, sans filtre*\n\n"
+            + "\n".join(f"- {p}" for p in points))
+
+
 st.title("📦 Olist — Tableau de bord e-commerce")
 st.caption("Analyse des commandes passées sur la place de marché brésilienne Olist (2016-2018).")
 
@@ -194,6 +201,16 @@ with onglets[0]:
                      title="Commandes par heure de la journée", labels={"x": "Heure"}),
         width="stretch")
 
+    a_retenir(
+        "**Forte croissance** : le chiffre d'affaires passe d'environ R$ 6,9 M en 2017 à R$ 8,5 M "
+        "sur les 8 premiers mois de 2018 seulement.",
+        "**Pic en novembre 2017** (7 289 commandes, R$ 1,15 M) : c'est l'effet du **Black Friday**. "
+        "Les ventes se stabilisent ensuite autour de 6 000 à 7 000 commandes par mois en 2018.",
+        "On achète surtout **en semaine** (le lundi est le jour le plus actif, 16 % des commandes) "
+        "et **en journée** : 81 % des commandes sont passées entre 10 h et 22 h, avec un pic vers 16 h.",
+        "➡️ Les campagnes marketing ont intérêt à cibler les débuts de semaine et les grands événements commerciaux.",
+    )
+
 with onglets[1]:
     st.subheader("Catégories de produits")
     n = st.slider("Nombre de catégories à afficher", 5, 30, 10)
@@ -219,6 +236,16 @@ with onglets[1]:
                  .style.format({"chiffre_affaires": "{:,.0f}", "note_moyenne": "{:.2f}", "prix_moyen": "{:.2f}"}),
                  width="stretch")
 
+    a_retenir(
+        "**Santé & beauté** est la catégorie qui rapporte le plus (R$ 1,23 M), devant **montres & cadeaux** "
+        "(R$ 1,17 M) et **linge de maison** (*bed bath table*, R$ 1,02 M).",
+        "**Linge de maison** est la catégorie la plus vendue en volume (près de 11 000 articles) mais pas la plus "
+        "rentable : ses produits sont moins chers. À l'inverse, montres & cadeaux vend moins mais plus cher.",
+        "Les ventes sont concentrées : **10 catégories sur 74 font 62 % du chiffre d'affaires**.",
+        "**Les meubles de bureau** (*office furniture*) sont les moins bien notés (3,51 / 5 en moyenne), "
+        "sans doute à cause de produits lourds, plus difficiles à livrer et à monter.",
+    )
+
 with onglets[2]:
     st.subheader("Répartition géographique")
     par_etat = cmd.groupby("customer_state").agg(
@@ -235,8 +262,15 @@ with onglets[2]:
                            title="Délai moyen de livraison par État (jours)",
                            labels={"customer_state": "État", "delai_moyen": "Jours"}),
                     width="stretch")
-    st.caption("Les États du Sud-Est (SP, RJ, MG) concentrent la majorité des commandes ; "
-               "les États du Nord, plus éloignés des vendeurs, sont livrés plus lentement.")
+    a_retenir(
+        "**São Paulo (SP) représente à lui seul 42 % des commandes**. Avec Rio (RJ, 13 %) et le Minas Gerais "
+        "(MG, 12 %), le Sud-Est fait plus des deux tiers des ventes.",
+        "Le délai de livraison dépend fortement de la distance : **8 jours en moyenne à São Paulo**, "
+        "contre **26 à 29 jours** dans les États du Nord (Amazonas, Amapá, Roraima).",
+        "Rio de Janeiro est un cas particulier : un délai élevé (15 jours) pour un grand marché, "
+        "et une note moyenne inférieure à la moyenne nationale (3,97 contre 4,16 / 5).",
+        "➡️ Ouvrir des entrepôts ou recruter des vendeurs hors de São Paulo raccourcirait les délais.",
+    )
 
 with onglets[3]:
     st.subheader("Les retards de livraison font-ils baisser la note ?")
@@ -261,6 +295,17 @@ with onglets[3]:
                                  title="Répartition des notes clients", labels={"note": "Note (1 à 5)"}),
                     width="stretch")
 
+    a_retenir(
+        "**Oui, les retards font nettement baisser la note** : 4,29 / 5 pour une commande livrée à l'heure, "
+        "contre **2,27 / 5** pour une commande en retard.",
+        "Plus la livraison est longue, plus la note baisse : **4,41 / 5** pour une livraison en 7 jours ou moins, "
+        "**3,49** entre 22 et 30 jours, et **2,18** au-delà de 30 jours.",
+        "Seulement **6,7 % des commandes arrivent en retard**. En moyenne, Olist annonce une date très prudente : "
+        "les colis arrivent environ **12 jours avant** la date estimée (délai réel moyen : 12 jours).",
+        "Les clients sont globalement satisfaits : **59 % de notes à 5 étoiles**, mais près de **10 % de notes à 1 étoile**.",
+        "➡️ La logistique est le principal levier pour améliorer la satisfaction client.",
+    )
+
 with onglets[4]:
     st.subheader("Moyens de paiement")
     c1, c2 = st.columns(2)
@@ -272,6 +317,14 @@ with onglets[4]:
                                  title="Nombre de mensualités (carte de crédit)",
                                  labels={"payment_installments": "Mensualités"}),
                     width="stretch")
+
+    a_retenir(
+        "La **carte de crédit** domine (74 % des paiements), suivie du **boleto** (19 %), "
+        "un bon de paiement typiquement brésilien réglé en espèces ou en ligne.",
+        "**Les deux tiers des paiements par carte sont étalés** sur plusieurs mensualités "
+        "(3 en médiane) : le paiement en plusieurs fois est une habitude très répandue au Brésil.",
+        "➡️ Proposer le paiement fractionné est indispensable pour vendre sur ce marché.",
+    )
 
 with onglets[5]:
     st.subheader("Données filtrées (une ligne par commande)")
